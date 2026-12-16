@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160c2a">
+  <meta name="description" content="A birthday celebration for Nabeel">
+  <title>Happy Birthday, Nabeel!</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; overflow: hidden; color: #fff8f1; background: radial-gradient(ellipse at 50% 25%, #49246d 0, #24133f 38%, #10091f 100%); }
+    .stars, .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .7; box-shadow: 0 0 10px #fff; animation: twinkle 2.5s ease-in-out infinite alternate; }
+    main { position: relative; z-index: 1; width: min(92vw, 680px); padding: 48px 26px; text-align: center; border: 1px solid #ffffff26; border-radius: 28px; background: linear-gradient(145deg, #ffffff17, #ffffff08); box-shadow: 0 24px 80px #08041380; backdrop-filter: blur(12px); }
+    .eyebrow { margin: 0 0 12px; color: #ffd894; font-size: .85rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 11vw, 5.2rem); line-height: 1.03; letter-spacing: -.055em; background: linear-gradient(100deg, #fff5dc, #ffbdde 52%, #d7c5ff); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .name { display: block; color: #ffd27b; }
+    .cake { margin: 20px 0 12px; font-size: clamp(4rem, 15vw, 6.5rem); filter: drop-shadow(0 10px 24px #ff8b7260); animation: bob 2.4s ease-in-out infinite; }
+    .message { max-width: 470px; margin: 0 auto; color: #eee5fa; font-size: clamp(1rem, 3.8vw, 1.2rem); line-height: 1.75; }
+    .wish { margin: 14px auto 28px; color: #ffd894; font-size: 1rem; }
+    button { border: 0; border-radius: 999px; padding: 14px 25px; color: #28123a; background: linear-gradient(100deg, #ffe39c, #ffb6d6); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 8px 26px #ffb6d644; transition: transform .18s ease, box-shadow .18s ease; }
+    button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 32px #ffb6d666; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .footer { margin: 28px 0 0; color: #c9b8dc; font-size: .85rem; }
+    .piece { position: absolute; top: -20px; width: 9px; height: 14px; opacity: .95; animation: fall 2.8s linear forwards; }
+    @keyframes twinkle { to { opacity: .25; transform: scale(.65); } }
+    @keyframes bob { 50% { transform: translateY(-9px) rotate(2deg); } }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="confetti" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">A special day for someone special</p>
+    <h1>Happy Birthday,<span class="name">Nabeel!</span></h1>
+    <div class="cake" aria-hidden="true">🎂</div>
+    <p class="message">May your day be full of laughter, lovely surprises, and all the things that make you happiest. Here’s to an amazing year ahead!</p>
+    <p class="wish">Dil se dua hai — tumhara har din khushiyon se bhara ho. ✨</p>
+    <button type="button" id="celebrate">Celebrate! 🎉</button>
+    <p class="footer">Make a wish and enjoy your day 💜</p>
+  </main>
+  <script>
+    const stars = document.querySelector('.stars');
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 3}s`;
+      stars.append(star);
+    }
+    document.querySelector('#celebrate').addEventListener('click', () => {
+      const layer = document.querySelector('.confetti');
+      const colors = ['#ffd27b', '#ff8fc7', '#bca1ff', '#8ee7d3', '#fff5dc'];
+      for (let i = 0; i < 100; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--drift', `${Math.random() * 220 - 110}px`);
+        piece.style.animationDelay = `${Math.random() * .8}s`;
+        layer.append(piece);
+        piece.addEventListener('animationend', () => piece.remove());
+      }
+    });
+  </script>
+</body>
+</html>
